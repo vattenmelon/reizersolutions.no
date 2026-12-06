@@ -1,0 +1,8 @@
+# app-ads.txt for Carveline
+# Host this file at the ROOT of the developer website you enter in BOTH store listings
+# (Play Console: Store settings > Contact details > Website; App Store Connect: Marketing URL / developer website),
+# e.g. https://<YOUR DOMAIN>/app-ads.txt (not in a sub-folder; plain text; HTTP 200).
+# Replace pub-XXXXXXXXXXXXXXXX with your AdMob publisher id (AdMob > Settings > Account information > Publisher ID).
+# The certification authority id f08c47fec0942fa0 is Google's TAG-ID. If you later add mediation networks,
+# append the lines each network gives you.
+google.com, pub-1677069383021619, DIRECT, f08c47fec0942fa0
