@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carveline: out-run the avalanche</title>
+<meta name="description" content="Carve, launch, trick, land clean. How far can you get?">
+<meta property="og:title" content="Carveline">
+<meta property="og:description" content="Carve, launch, trick, land clean. Can you beat my score?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reizersolutions.no/carveline/">
+<meta property="og:image" content="https://reizersolutions.no/carveline/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Set to true when the game is publicly available in that store.
+var PLAY_LIVE = false;
+var IOS_LIVE = false;
+
+var PLAY_URL = "https://play.google.com/store/apps/details?id=no.reizersolutions.carveline";
+var IOS_URL = "https://apps.apple.com/app/id6844240122";
+var ua = navigator.userAgent;
+if (IOS_LIVE && /iPhone|iPad|iPod/.test(ua)) location.replace(IOS_URL);
+else if (PLAY_LIVE && /Android/.test(ua)) location.replace(PLAY_URL);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow:hidden auto;position:relative;
+text-align:center;color:#0e1a3c;font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:linear-gradient(#ff9e7a,#f7a3b4 38%,#b79cf0 72%)}
+h1{margin:0;padding:7vh 20px 0;width:100%;line-height:0}
+h1 img{width:min(86vw,560px);height:auto}
+p{margin:10px 24px 0;max-width:28em}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 20px 0;position:relative;z-index:3}
+.store{min-width:158px;padding:12px 18px;border-radius:18px;background:#0e1a3c;color:#fff;font-weight:700;text-decoration:none;
+box-shadow:0 6px 18px rgba(14,26,60,.22)}
+span.store{background:#fff;color:#4a5880}
+.store small{display:block;font-weight:400}
+.scene{position:relative;flex:1;width:100%;min-height:430px;margin-top:8px}
+.scene svg{position:absolute;left:50%;bottom:0;width:max(100%,900px);height:100%;transform:translateX(-50%);overflow:visible}
+.rider{position:absolute;left:50%;top:10px;width:min(74vw,330px,36vh);margin-left:calc(min(74vw,330px,36vh) / -2);height:auto;z-index:2;animation:fly 3.2s ease-in-out infinite alternate}
+.shadow{position:absolute;left:50%;bottom:64px;width:190px;height:22px;margin-left:-95px;border-radius:50%;background:rgba(80,90,190,.28);animation:shade 3.2s ease-in-out infinite alternate}
+footer{position:absolute;bottom:14px;left:0;right:0;z-index:3;font-size:14px}
+footer a{color:#0e1a3c}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite;pointer-events:none}
+@keyframes fly{from{transform:translateY(16px) rotate(-3deg)}to{transform:translateY(-6px) rotate(4deg)}}
+@keyframes shade{from{transform:scale(1)}to{transform:scale(.8)}}
+@keyframes snow{to{transform:translate(-60px,110vh)}}
+@media (prefers-reduced-motion:reduce){.rider,.shadow{animation:none}.flake{display:none}}
+</style>
+</head>
+<body>
+<h1><img src="title.png" alt="Carveline" width="830" height="149"></h1>
+<p><strong>Out-run the avalanche.</strong> Carve, launch, trick, land clean. How far can you get?</p>
+<div class="stores" id="stores"><noscript>Coming to the App Store and Google Play.</noscript></div>
+<div class="scene">
+<svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="345" cy="150" r="70" fill="#ffe9bd" opacity=".9"/>
+<path d="M0 330 110 205 190 270 300 150 420 285 520 200 640 300 760 190 900 300V460H0z" fill="#9a7fd6"/>
+<path d="M450 400 620 130 800 400z" fill="#5b4b9e"/><path d="M620 130 570 209 598 197 618 222 638 195 665 197z" fill="#f5f9ff"/>
+<path d="M30 400 170 190 320 400z" fill="#6d5bb5"/><path d="M170 190 136 241 160 232 176 252 190 234 206 241z" fill="#f5f9ff"/>
+<path d="M0 372Q220 330 450 345T900 352V460H0z" fill="#dfe6fb"/>
+<path d="M0 400Q300 340 560 374T900 376V460H0z" fill="#f5f9ff"/>
+<g fill="#24695f"><path d="M92 392 118 322 144 392zM98 366 118 300 138 366z"/><path d="M806 384 836 300 866 384zM813 352 836 276 859 352z"/><path d="M748 384 768 330 788 384z"/></g>
+</svg>
+<div class="shadow"></div>
+<img class="rider" src="rider.png" alt="The Carveline snowboarder grabbing the nose of the board in mid-air" width="508" height="545">
+<footer><a href="privacy-policy.html">Privacy</a> &middot; <a href="terms-of-use.html">Terms</a></footer>
+</div>
+<script>
+function store(live, url, name) {
+	var e = document.createElement(live ? "a" : "span");
+	e.className = "store";
+	if (live) e.href = url;
+	e.innerHTML = name + (live ? "" : "<small>Coming soon</small>");
+	document.getElementById("stores").appendChild(e);
+}
+store(IOS_LIVE, IOS_URL, "App Store");
+store(PLAY_LIVE, PLAY_URL, "Google Play");
+for (var i = 0; i < 24; i++) {
+	var f = document.createElement("i");
+	f.className = "flake";
+	f.style.cssText = "left:" + Math.random() * 108 + "%;animation-duration:" + (7 + Math.random() * 8) + "s;animation-delay:-" + Math.random() * 15 + "s;scale:" + (0.4 + Math.random() * 0.9);
+	document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
