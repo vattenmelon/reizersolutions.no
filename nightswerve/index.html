@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightswerve: how far can you get?</title>
+<meta name="description" content="A supercar, an endless neon highway, and traffic to shave past.">
+<meta property="og:title" content="Nightswerve">
+<meta property="og:description" content="Dodge, fly and phase through. Can you beat my score?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reizersolutions.no/nightswerve/">
+<meta property="og:image" content="https://reizersolutions.no/nightswerve/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Set to true when the game is publicly available in that store.
+var PLAY_LIVE = false;
+var IOS_LIVE = false;
+
+var PLAY_URL = "https://play.google.com/store/apps/details?id=no.reizersolutions.slipvolt";
+var IOS_URL = "https://apps.apple.com/app/id6851665316";
+var ua = navigator.userAgent;
+if (IOS_LIVE && /iPhone|iPad|iPod/.test(ua)) location.replace(IOS_URL);
+else if (PLAY_LIVE && /Android/.test(ua)) location.replace(PLAY_URL);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:22px;padding:32px 20px;text-align:center;color:#f2f0ff;background:#09051c;
+font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1{margin:0;line-height:0}
+h1 img{width:min(86vw,620px);height:auto}
+.car{width:min(100%,820px);height:auto;border-radius:14px;box-shadow:0 0 60px rgba(255,51,209,.35)}
+p{margin:0;max-width:30em}
+.stores{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.store{min-width:168px;padding:12px 20px;border:2px solid #2ef2ff;border-radius:6px;color:#f2f0ff;font-weight:700;text-decoration:none}
+a.store{background:#ff33d1;border-color:#ff33d1;color:#09051c}
+a.store:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.store small{display:block;font-weight:400;color:#ada6db}
+footer{font-size:14px}
+footer a{color:#ada6db}
+</style>
+</head>
+<body>
+<h1><img src="title.png" alt="Nightswerve" width="1024" height="195"></h1>
+<img class="car" src="preview.jpg" alt="A blue supercar on a neon street at night" width="1024" height="500">
+<p><strong>Dodge, fly and phase through.</strong> One supercar, one endless neon highway. How far can you get?</p>
+<div class="stores" id="stores"><noscript>Coming to the App Store and Google Play.</noscript></div>
+<footer><a href="https://reizersolutions.no/nightswerve/privacy-policy.html">Privacy</a> &middot; <a href="mailto:post@reizersolutions.no">Contact</a></footer>
+<script>
+function store(live, url, name) {
+	var e = document.createElement(live ? "a" : "span");
+	e.className = "store";
+	if (live) e.href = url;
+	e.innerHTML = name + (live ? "" : "<small>Coming soon</small>");
+	document.getElementById("stores").appendChild(e);
+}
+store(IOS_LIVE, IOS_URL, "App Store");
+store(PLAY_LIVE, PLAY_URL, "Google Play");
+</script>
+</body>
+</html>
